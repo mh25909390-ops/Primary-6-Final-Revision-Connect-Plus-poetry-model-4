@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primary 6 Connect Plus Final Revision — Poetry (Model 4) | El Husseiny English</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #7c3aed;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 50%, #fdf4ff 100%);
+      color: var(--text);
+      padding: 20px 14px 60px;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    .header {
+      background: linear-gradient(120deg, #1d4ed8, #7c3aed, #0284c7);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.22);
+      margin-bottom: 22px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 16px; }
+
+    .brand img {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      background: #fff;
+    }
+
+    .brand h1 { margin: 0 0 4px; font-size: 1.42rem; }
+    .brand p { margin: 0; font-size: 0.96rem; opacity: 0.95; }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 10px 16px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .student-bar {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .student-bar label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .student-bar input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 1rem;
+    }
+
+    .section {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 20px;
+      border: 2px solid var(--border);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: #1e3a8a;
+      border-bottom: 2px dashed #dbeafe;
+      padding-bottom: 10px;
+    }
+
+    .word-bank {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e40af;
+      padding: 10px 14px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .items-box {
+      background: #faf5ff;
+      border-left: 5px solid var(--secondary);
+      border-radius: 12px;
+      padding: 16px;
+      line-height: 2.15;
+      font-size: 1.01rem;
+    }
+
+    select.inline-select {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 2px solid #7c3aed;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin: 0 4px;
+    }
+
+    .feedback { margin-top: 10px; font-size: 0.93rem; font-weight: 700; display: none; }
+    .correct-box { border-color: var(--success) !important; background: #f0fdf4 !important; }
+    .wrong-box { border-color: var(--danger) !important; background: #fef2f2 !important; }
+    .feedback.ok { color: var(--success); display: block; }
+    .feedback.bad { color: var(--danger); display: block; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    button:hover { transform: translateY(-2px); }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-reset { background: #e2e8f0; color: #0f172a; }
+
+    .result-card {
+      display: none;
+      background: #fff;
+      border: 3px solid var(--primary);
+      border-radius: 22px;
+      padding: 24px;
+      margin-top: 24px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.15);
+    }
+
+    .score-big { font-size: 2.3rem; font-weight: 900; color: var(--primary); margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="mr-mohamed.png" alt="Mr. Mohamed Hussein" onerror="this.style.display='none'" />
+        <div>
+          <h1>Primary 6 — Connect Plus Final Revision (Poetry — Model 4)</h1>
+          <p>El Husseiny English — Mr. Mohamed Hussein</p>
+        </div>
+      </div>
+      <div class="badge">8 Sets (32 Items)<br />Auto-Grading</div>
+    </header>
+
+    <div class="student-bar">
+      <div>
+        <label for="studentName">Student Name / اسم الطالب</label>
+        <input id="studentName" type="text" placeholder="Enter your name" />
+      </div>
+      <div>
+        <label for="studentClass">Group / Class</label>
+        <input id="studentClass" type="text" placeholder="Primary 6" />
+      </div>
+    </div>
+
+    <div id="setsContainer"></div>
+
+    <div class="actions">
+      <button type="button" class="btn-submit" onclick="gradeQuiz()">Submit &amp; Check Answers</button>
+      <button type="button" class="btn-reset" onclick="resetQuiz()">Reset Quiz</button>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div id="resultTitle" style="font-size:1.25rem;font-weight:800;"></div>
+      <div class="score-big" id="scoreText"></div>
+      <div id="percentText" style="color:#475569;font-weight:700;"></div>
+    </div>
+  </div>
+
+  <script>
+    const sets = [
+      {
+        id: "s1",
+        title: "1. Read and complete the text with the words in the box: (2m)",
+        bank: ["AABB", "imagery", "counterpane", "one"],
+        answers: ["counterpane", "AABB", "imagery", "one"],
+        lines: [
+          "1. Something that covers a bed is called a __BL__.",
+          "2. The rhyme scheme of \"The Land of Counterpane\" is __BL__.",
+          "3. In \"The Land of Counterpane\", the phrase \"leaden soldiers\" is an example of __BL__.",
+          "4. In \"All Things Bright and Beautiful\", \"sun\" rhymes with __BL__."
+        ]
+      },
+      {
+        id: "s2",
+        title: "2. Read and complete the text with the words in the box: (2m)",
+        bank: ["regular", "ABCB", "poet", "Imagery"],
+        answers: ["poet", "Imagery", "ABCB", "regular"],
+        lines: [
+          "1. A person who writes poems is called a __BL__.",
+          "2. __BL__ are words in a poem that create pictures in the reader's mind.",
+          "3. The rhyme scheme of \"All Things Bright and Beautiful\" is __BL__.",
+          "4. The poem \"All Things Bright and Beautiful\" has a __BL__ rhyming scheme."
+        ]
+      },
+      {
+        id: "s3",
+        title: "3. Read and complete the text with the words in the box: (2m)",
+        bank: ["imagery", "ripe", "pictures", "sky"],
+        answers: ["pictures", "sky", "imagery", "ripe"],
+        lines: [
+          "1. The poet uses words to help us imagine __BL__ in our mind.",
+          "2. In \"All Things Bright and Beautiful\", \"by\" rhymes with __BL__.",
+          "3. In \"The Land of Counterpane\", \"ships in fleets\" is an example of __BL__.",
+          "4. The word __BL__ means ready to eat."
+        ]
+      },
+      {
+        id: "s4",
+        title: "4. Read and complete the text with the words in the box: (2m)",
+        bank: ["creatures", "fleets", "pillow-hill", "river"],
+        answers: ["pillow-hill", "river", "creatures", "fleets"],
+        lines: [
+          "1. The phrase __BL__ helps us picture the boy's pillows looking like a tall hill where a giant sits.",
+          "2. \"The __BL__ running by\" helps us picture fresh water moving through nature.",
+          "3. Any living animals are called __BL__.",
+          "4. In \"The Land of Counterpane\", \"ships in __BL__\" is an example of imagery."
+        ]
+      },
+      {
+        id: "s5",
+        title: "5. Read and complete the text with the words in the box: (2m)",
+        bank: ["imagery", "leaden", "ABCB", "head"],
+        answers: ["leaden", "head", "imagery", "ABCB"],
+        lines: [
+          "1. Something made of a metal called lead is __BL__.",
+          "2. In \"The Land of Counterpane\", \"a-bed\" rhymes with __BL__.",
+          "3. \"Planted cities\" is an example of __BL__ that helps picture toy houses arranged like a town.",
+          "4. The rhyme scheme of \"All Things Bright and Beautiful\" is __BL__."
+        ]
+      },
+      {
+        id: "s6",
+        title: "6. Read and complete the text with the words in the box: (2m)",
+        bank: ["sun", "plain", "brightens up", "drills"],
+        answers: ["plain", "drills", "sun", "brightens up"],
+        lines: [
+          "1. The phrase \"dale and __BL__\" helps us picture valleys and flat fields.",
+          "2. Things soldiers practice such as walking together are __BL__.",
+          "3. \"The pleasant summer __BL__\" helps us feel the warm sunshine.",
+          "4. When something makes the sky lighter and nicer, it __BL__ the sky."
+        ]
+      },
+      {
+        id: "s7",
+        title: "7. Read and complete the text with the words in the box: (2m)",
+        bank: ["dale", "all", "rhyme", "imagery"],
+        answers: ["imagery", "rhyme", "dale", "all"],
+        lines: [
+          "1. \"Each little bird that sings\" is an example of __BL__ that helps us imagine a bird singing.",
+          "2. The last word of a line that sounds like the last word in another line is a __BL__.",
+          "3. A large valley is called a __BL__.",
+          "4. In \"All Things Bright and Beautiful\", \"small\" rhymes with __BL__."
+        ]
+      },
+      {
+        id: "s8",
+        title: "8. Read and complete the text with the words in the box: (2m)",
+        bank: ["regular", "hills", "imagery", "Glowing"],
+        answers: ["regular", "Glowing", "hills", "imagery"],
+        lines: [
+          "1. The poem \"All Things Bright and Beautiful\" has a __BL__ rhyming scheme.",
+          "2. __BL__ means shining like the sun.",
+          "3. In \"The Land of Counterpane\", \"drills\" rhymes with __BL__.",
+          "4. \"Little flower that opens\" is an example of __BL__."
+        ]
+      }
+    ];
+
+    const container = document.getElementById("setsContainer");
+
+    sets.forEach((s) => {
+      const sec = document.createElement("section");
+      sec.className = "section";
+      sec.id = "sec_" + s.id;
+
+      const h2 = document.createElement("h2");
+      h2.className = "section-title";
+      h2.textContent = s.title;
+      sec.appendChild(h2);
+
+      const bank = document.createElement("div");
+      bank.className = "word-bank";
+      bank.textContent = s.bank.join("  -  ");
+      sec.appendChild(bank);
+
+      const box = document.createElement("div");
+      box.className = "items-box";
+
+      let blankIdx = 0;
+      s.lines.forEach((line) => {
+        const div = document.createElement("div");
+        const parts = line.split("__BL__");
+        for (let i = 0; i < parts.length; i++) {
+          div.appendChild(document.createTextNode(parts[i]));
+          if (i < parts.length - 1) {
+            const sel = document.createElement("select");
+            sel.className = "inline-select";
+            sel.id = `${s.id}_${blankIdx}`;
+            const defOpt = document.createElement("option");
+            defOpt.value = "";
+            defOpt.textContent = "-- choose --";
+            sel.appendChild(defOpt);
+            s.bank.forEach((w) => {
+              const opt = document.createElement("option");
+              opt.value = w;
+              opt.textContent = w;
+              sel.appendChild(opt);
+            });
+            div.appendChild(sel);
+            blankIdx++;
+          }
+        }
+        box.appendChild(div);
+      });
+
+      const fb = document.createElement("div");
+      fb.className = "feedback";
+      fb.id = "fb_" + s.id;
+      box.appendChild(fb);
+
+      sec.appendChild(box);
+      container.appendChild(sec);
+    });
+
+    function gradeQuiz() {
+      let score = 0;
+      let total = 0;
+
+      sets.forEach((s) => {
+        let secCorrect = 0;
+        s.answers.forEach((ans, idx) => {
+          total++;
+          const sel = document.getElementById(`${s.id}_${idx}`);
+          const ok = sel && sel.value === ans;
+          if (ok) { score++; secCorrect++; }
+          if (sel) sel.style.borderColor = ok ? "#16a34a" : "#dc2626";
+        });
+
+        const sec = document.getElementById("sec_" + s.id);
+        const fb = document.getElementById("fb_" + s.id);
+        sec.classList.remove("correct-box", "wrong-box");
+        fb.className = "feedback";
+
+        if (secCorrect === s.answers.length) {
+          sec.classList.add("correct-box");
+          fb.classList.add("ok");
+          fb.textContent = `Correct: ${secCorrect}/${s.answers.length}`;
+        } else {
+          sec.classList.add("wrong-box");
+          fb.classList.add("bad");
+          const model = s.answers.map((a, i) => `(${i + 1}) ${a}`).join(", ");
+          fb.textContent = `Score: ${secCorrect}/${s.answers.length} — Model answer: ${model}`;
+        }
+      });
+
+      const name = document.getElementById("studentName").value.trim() || "Student";
+      const pct = Math.round((score / total) * 100);
+      document.getElementById("resultTitle").textContent = `Result for ${name}`;
+      document.getElementById("scoreText").textContent = `${score} / ${total}`;
+      document.getElementById("percentText").textContent = `Score: ${pct}%`;
+      const card = document.getElementById("resultCard");
+      card.style.display = "block";
+      card.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll("select.inline-select").forEach((s) => {
+        s.value = "";
+        s.style.borderColor = "#7c3aed";
+      });
+      document.querySelectorAll(".section").forEach((s) => s.classList.remove("correct-box", "wrong-box"));
+      document.querySelectorAll(".feedback").forEach((f) => {
+        f.className = "feedback";
+        f.textContent = "";
+      });
+      document.getElementById("resultCard").style.display = "none";
+    }
+  </script>
+</body>
+</html>
